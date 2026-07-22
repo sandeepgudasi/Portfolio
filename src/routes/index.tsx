@@ -8,6 +8,7 @@ import {
   FileText,
   Mails,
   ShieldCheck,
+  Phone,
   Activity,
   Store,
   BrainCircuit,
@@ -65,30 +66,37 @@ const experience = [
   {
     role: "AI Engineer",
     company: "Sofrego Private Limited",
-    client: "Gtechnohubb Solutions Pvt. Ltd.",
+    client: "Gtechnohubb Solutions Pvt. Ltd., Bengaluru",
+    project: "EnterpriseAI — Intelligence & Automation",
     period: "Jun 2025 — Present",
     location: "Bengaluru, India",
     type: "Full-time",
     responsibilities: [
-      "Built and deployed document intelligence pipelines using RAG (Retrieval-Augmented Generation) with LangChain, ChromaDB and FAISS for enterprise clients.",
-      "Designed and optimised FastAPI microservices for LLM-powered workflows, handling async request processing and vector search endpoints.",
-      "Engineered prompt templates and fine-tuned retrieval parameters to improve answer relevance and reduce hallucination in production systems.",
-      "Integrated AI agents using LangGraph for multi-step task orchestration — extraction, reasoning and summarisation pipelines.",
-      "Collaborated on MLOps instrumentation: model monitoring with Prometheus and Grafana dashboards for real-time performance visibility.",
+      "Developed AI-powered applications for internal business workflows using Python, FastAPI, LangChain, and LLM APIs, cutting manual document lookup time by an estimated ~30%.",
+      "Built Retrieval-Augmented Generation (RAG) pipelines using ChromaDB, FAISS, and Sentence Transformers to enable semantic search over internal documents.",
+      "Developed document ingestion pipelines for parsing, chunking, embedding generation, vector indexing, and semantic retrieval across enterprise documents.",
+      "Built REST APIs using FastAPI for core AI services, integrating authentication and asynchronous request handling.",
+      "Integrated OpenAI and LLM APIs into backend services for document retrieval and conversational AI.",
+      "Implemented AI agent workflows with tool calling and conversation memory to support multi-step business automation tasks.",
+      "Refined prompt templates and retrieval strategies using manual evaluation and user feedback to improve response relevance.",
+      "Containerized AI applications with Docker to standardize local development and deployment.",
+      "Used Git and GitHub for version control, code reviews, and collaborative development.",
+      "Collaborated with backend developers, QA engineers, and product teams in an Agile development process.",
     ],
-    tags: ["Python", "FastAPI", "LangChain", "LangGraph", "RAG", "ChromaDB", "Docker"],
+    tags: ["Python", "FastAPI", "LangChain", "OpenAI API", "RAG", "ChromaDB", "FAISS", "Docker", "Git"],
   },
 ];
 
 const education = [
   {
-    degree: "Bachelor of Engineering — Computer Science",
-    institution: "KLE Technological University",
-    period: "2020 — 2024",
-    location: "Hubballi, Karnataka",
+    degree: "Bachelor of Engineering — Electronics & Communication Engineering",
+    institution: "VSM's Somashekhar R. Kothiwale Institute of Technology",
+    period: "2021 — 2025",
+    location: "Karnataka, India",
+    cgpa: "8.3 / 10",
     highlights: [
-      "Specialisation in Artificial Intelligence & Machine Learning",
-      "Final-year project: AI-powered document classification system",
+      "Graduated with a CGPA of 8.3/10",
+      "Self-taught in AI/ML and Python through hands-on projects and online courses during studies",
     ],
   },
 ];
@@ -169,32 +177,37 @@ const stack: { label: string; value: string[]; icon: typeof Code2 }[] = [
   {
     label: "Generative AI",
     icon: Cpu,
-    value: ["OpenAI", "LangChain", "LangGraph", "RAG", "Prompt Engineering"],
+    value: ["OpenAI API", "LangChain", "LangGraph", "RAG", "AI Agents", "Prompt Engineering", "Tool Calling", "Hugging Face", "Sentence Transformers", "Ollama"],
+  },
+  {
+    label: "Programming",
+    icon: Code2,
+    value: ["Python", "Java (Basic)"],
   },
   {
     label: "Backend",
-    icon: Code2,
-    value: ["Python", "FastAPI", "Flask", "REST", "Async APIs"],
+    icon: Terminal,
+    value: ["FastAPI", "Flask", "REST APIs", "Async APIs"],
   },
   {
     label: "ML / NLP",
     icon: BrainCircuit,
-    value: ["Scikit-learn", "PyTorch", "TensorFlow", "Hugging Face"],
+    value: ["Scikit-learn", "PyTorch", "TensorFlow", "NLP"],
   },
   {
-    label: "Vector / DB",
+    label: "Databases",
     icon: Database,
-    value: ["ChromaDB", "FAISS", "Sentence Transformers", "MySQL"],
+    value: ["MySQL", "ChromaDB", "FAISS"],
   },
   {
-    label: "DevOps",
-    icon: Terminal,
-    value: ["Docker", "Git", "GitHub", "MLflow", "Linux"],
-  },
-  {
-    label: "Cloud",
+    label: "Cloud & DevOps",
     icon: Cloud,
-    value: ["AWS EC2", "S3"],
+    value: ["Docker", "Git", "GitHub", "AWS EC2", "S3", "Linux"],
+  },
+  {
+    label: "Tools",
+    icon: Zap,
+    value: ["VS Code", "Jupyter Notebook", "Postman", "MLflow"],
   },
 ];
 
@@ -317,9 +330,7 @@ function Portfolio() {
               </h1>
 
               <p className="mt-7 max-w-md text-base leading-relaxed text-white/55 sm:text-lg">
-                AI Engineer with <strong className="text-white/80 font-semibold">1+ year</strong> of experience building
-                document intelligence, RAG pipelines and AI agents on Python,
-                FastAPI and LangChain — from prototype to production.
+                AI Engineer with <strong className="text-white/80 font-semibold">1+ year</strong> of experience developing AI-powered applications using Python, FastAPI, LLMs and RAG. Passionate about building reliable, production-ready AI applications.
               </p>
             </div>
 
@@ -397,7 +408,7 @@ function Portfolio() {
               </a>
               {/* Resume download */}
               <a
-                href="https://drive.google.com/file/d/1_YOUR_RESUME_FILE_ID/view"
+                href="https://drive.google.com/drive/folders/1qvhw7i-BknI5FHXF8HwSoTnF0BPCqvGJ"
                 target="_blank"
                 rel="noreferrer"
                 className="magnetic group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white/80 transition hover:border-white/35 hover:bg-white/10 hover:text-white"
@@ -466,6 +477,11 @@ function Portfolio() {
                       </h3>
                       <p className="text-sm text-white/65 font-medium">{exp.company}</p>
                       <p className="text-xs text-white/40">on behalf of {exp.client}</p>
+                      {exp.project && (
+                        <span className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-[0.14em] text-white/50">
+                          {exp.project}
+                        </span>
+                      )}
                     </div>
                     <div className="flex flex-col items-start gap-1.5 sm:items-end shrink-0">
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-mono text-white/60">
@@ -527,6 +543,11 @@ function Portfolio() {
                         <p className="text-xs text-white/40 inline-flex items-center gap-1">
                           <MapPin className="h-3 w-3" /> {edu.location}
                         </p>
+                        {edu.cgpa && (
+                          <span className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-mono text-white/50">
+                            CGPA {edu.cgpa}
+                          </span>
+                        )}
                       </div>
                     </div>
                     <span className="inline-flex items-center gap-1.5 h-fit rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-mono text-white/60 shrink-0">
