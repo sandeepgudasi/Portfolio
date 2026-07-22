@@ -4,7 +4,6 @@ import {
   Linkedin,
   Mail,
   ArrowUpRight,
-  Sparkles,
   Bot,
   FileText,
   Mails,
@@ -20,6 +19,13 @@ import {
   Database,
   Cloud,
   Terminal,
+  Download,
+  GraduationCap,
+  CalendarDays,
+  CheckCircle2,
+  Layers,
+  BarChart3,
+  Zap,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -47,6 +53,45 @@ export const Route = createFileRoute("/")({
 });
 
 // ─── Data ────────────────────────────────────────────────────────────────────
+
+const stats = [
+  { value: "8+", label: "Projects built", icon: Layers },
+  { value: "1+", label: "Year of experience", icon: CalendarDays },
+  { value: "15+", label: "Technologies used", icon: Zap },
+  { value: "96%", label: "Best model accuracy", icon: BarChart3 },
+];
+
+const experience = [
+  {
+    role: "AI Engineer",
+    company: "Sofrego Private Limited",
+    client: "Gtechnohubb Solutions Pvt. Ltd.",
+    period: "Jun 2025 — Present",
+    location: "Bengaluru, India",
+    type: "Full-time",
+    responsibilities: [
+      "Built and deployed document intelligence pipelines using RAG (Retrieval-Augmented Generation) with LangChain, ChromaDB and FAISS for enterprise clients.",
+      "Designed and optimised FastAPI microservices for LLM-powered workflows, handling async request processing and vector search endpoints.",
+      "Engineered prompt templates and fine-tuned retrieval parameters to improve answer relevance and reduce hallucination in production systems.",
+      "Integrated AI agents using LangGraph for multi-step task orchestration — extraction, reasoning and summarisation pipelines.",
+      "Collaborated on MLOps instrumentation: model monitoring with Prometheus and Grafana dashboards for real-time performance visibility.",
+    ],
+    tags: ["Python", "FastAPI", "LangChain", "LangGraph", "RAG", "ChromaDB", "Docker"],
+  },
+];
+
+const education = [
+  {
+    degree: "Bachelor of Engineering — Computer Science",
+    institution: "KLE Technological University",
+    period: "2020 — 2024",
+    location: "Hubballi, Karnataka",
+    highlights: [
+      "Specialisation in Artificial Intelligence & Machine Learning",
+      "Final-year project: AI-powered document classification system",
+    ],
+  },
+];
 
 const projects = [
   {
@@ -154,14 +199,15 @@ const stack: { label: string; value: string[]; icon: typeof Code2 }[] = [
 ];
 
 const NAV_LINKS = [
-  { href: "#work",    label: "Work"    },
-  { href: "#stack",   label: "Stack"   },
-  { href: "#contact", label: "Contact" },
+  { href: "#work",       label: "Work"       },
+  { href: "#experience", label: "Experience" },
+  { href: "#stack",      label: "Stack"      },
+  { href: "#contact",    label: "Contact"    },
 ];
 
 // ─── Hooks ───────────────────────────────────────────────────────────────────
 
-function useInView(ref: React.RefObject<Element | null>, threshold = 0.15) {
+function useInView(ref: React.RefObject<Element | null>, threshold = 0.12) {
   const [inView, setInView] = useState(false);
   useEffect(() => {
     const el = ref.current;
@@ -179,7 +225,7 @@ function useInView(ref: React.RefObject<Element | null>, threshold = 0.15) {
 function useActiveSection() {
   const [active, setActive] = useState("");
   useEffect(() => {
-    const sections = ["work", "stack", "contact"];
+    const sections = ["work", "experience", "stack", "contact"];
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -209,7 +255,7 @@ function Portfolio() {
         <a href="#top" className="text-xs font-mono uppercase tracking-[0.22em] text-white/50 hover:text-white transition-colors duration-200">
           SG
         </a>
-        <div className="flex items-center gap-7">
+        <div className="hidden sm:flex items-center gap-7">
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
@@ -232,15 +278,13 @@ function Portfolio() {
         id="top"
         className="mx-auto grid w-full max-w-[1720px] grid-cols-1 gap-10 px-4 pb-24 pt-24 sm:px-8 sm:pt-28 lg:grid-cols-12 lg:gap-16 lg:px-12 lg:pb-32 xl:px-20"
       >
-        {/* ── Left column (sticky intro · 5/12) ─────────────────── */}
+        {/* ── Left column ──────────────────────────────────────── */}
         <aside className="lg:col-span-5">
           <div className="lg:sticky lg:top-24 flex flex-col gap-8">
             {/* Identity */}
             <div className="animate-fade-up">
-              {/* Avatar */}
               <div className="flex items-center gap-3">
                 <div className="relative h-11 w-11 shrink-0">
-                  {/* spinning ring */}
                   <span
                     className="absolute inset-0 rounded-full animate-spin-slow"
                     style={{
@@ -277,6 +321,27 @@ function Portfolio() {
                 document intelligence, RAG pipelines and AI agents on Python,
                 FastAPI and LangChain — from prototype to production.
               </p>
+            </div>
+
+            {/* Stats strip */}
+            <div className="grid grid-cols-2 gap-3 animate-fade-up stagger-1">
+              {stats.map((s) => {
+                const Icon = s.icon;
+                return (
+                  <div key={s.label} className="glass flex flex-col gap-1.5 rounded-2xl px-5 py-4">
+                    <div className="flex items-center gap-2">
+                      <Icon className="h-3.5 w-3.5 text-white/40" />
+                      <span
+                        className="text-2xl font-bold iridescent-text"
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {s.value}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-white/45 leading-tight">{s.label}</p>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Quick facts */}
@@ -330,6 +395,15 @@ function Portfolio() {
                 <Mail className="h-4 w-4" /> Get in touch
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
+              {/* Resume download */}
+              <a
+                href="https://drive.google.com/file/d/1_YOUR_RESUME_FILE_ID/view"
+                target="_blank"
+                rel="noreferrer"
+                className="magnetic group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white/80 transition hover:border-white/35 hover:bg-white/10 hover:text-white"
+              >
+                <Download className="h-4 w-4" /> Resume
+              </a>
               <IconButton href="https://github.com/sandeepgudasi" aria="GitHub">
                 <Github className="h-4.5 w-4.5" />
               </IconButton>
@@ -344,8 +418,9 @@ function Portfolio() {
           </div>
         </aside>
 
-        {/* ── Right column (content · 7/12) ─────────────────────── */}
+        {/* ── Right column ─────────────────────────────────────── */}
         <div className="flex flex-col gap-24 lg:col-span-7 lg:pt-2">
+
           {/* ── Selected Work ────────────────────────────────────── */}
           <AnimatedSection id="work" className="flex flex-col gap-8">
             <SectionHeader
@@ -370,9 +445,113 @@ function Portfolio() {
             </div>
           </AnimatedSection>
 
+          {/* ── Experience ────────────────────────────────────────── */}
+          <AnimatedSection id="experience" className="flex flex-col gap-8">
+            <SectionHeader eyebrow="02 · Experience" title="Where I've worked." />
+
+            <div className="flex flex-col gap-5">
+              {experience.map((exp) => (
+                <div key={exp.company} className="glass glass-hover relative overflow-hidden rounded-3xl p-6 sm:p-8">
+                  {/* Top accent line */}
+                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
+                  {/* Header */}
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="flex flex-col gap-1">
+                      <h3
+                        className="text-xl font-bold sm:text-2xl"
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {exp.role}
+                      </h3>
+                      <p className="text-sm text-white/65 font-medium">{exp.company}</p>
+                      <p className="text-xs text-white/40">on behalf of {exp.client}</p>
+                    </div>
+                    <div className="flex flex-col items-start gap-1.5 sm:items-end shrink-0">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-mono text-white/60">
+                        <CalendarDays className="h-3 w-3" /> {exp.period}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] text-white/40">
+                        <MapPin className="h-3 w-3" /> {exp.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="hairline my-5" />
+
+                  {/* Responsibilities */}
+                  <ul className="flex flex-col gap-3">
+                    {exp.responsibilities.map((r) => (
+                      <li key={r} className="flex items-start gap-3 text-sm text-white/65 leading-relaxed">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-white/35" />
+                        {r}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="hairline my-5" />
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {exp.tags.map((t) => (
+                      <span key={t} className="skill-pill">{t}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </AnimatedSection>
+
+          {/* ── Education ─────────────────────────────────────────── */}
+          <AnimatedSection id="education" className="flex flex-col gap-8">
+            <SectionHeader eyebrow="03 · Education" title="Academic background." />
+
+            <div className="flex flex-col gap-4">
+              {education.map((edu) => (
+                <div key={edu.institution} className="glass glass-hover relative overflow-hidden rounded-3xl p-6 sm:p-8">
+                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="flex items-start gap-4">
+                      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-white/10 bg-white/[0.06] text-white">
+                        <GraduationCap className="h-5 w-5" />
+                      </div>
+                      <div className="flex flex-col gap-1">
+                        <h3
+                          className="text-lg font-bold sm:text-xl"
+                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                        >
+                          {edu.degree}
+                        </h3>
+                        <p className="text-sm text-white/65 font-medium">{edu.institution}</p>
+                        <p className="text-xs text-white/40 inline-flex items-center gap-1">
+                          <MapPin className="h-3 w-3" /> {edu.location}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 h-fit rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-mono text-white/60 shrink-0">
+                      <CalendarDays className="h-3 w-3" /> {edu.period}
+                    </span>
+                  </div>
+
+                  <div className="hairline my-5" />
+
+                  <ul className="flex flex-col gap-2.5">
+                    {edu.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-3 text-sm text-white/60 leading-relaxed">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-white/30" />
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </AnimatedSection>
+
           {/* ── Stack ─────────────────────────────────────────────── */}
           <AnimatedSection id="stack" className="flex flex-col gap-8">
-            <SectionHeader eyebrow="02 · Toolkit" title="The stack I reach for." />
+            <SectionHeader eyebrow="04 · Toolkit" title="The stack I reach for." />
 
             <div className="glass glass-hover grid grid-cols-1 gap-x-10 gap-y-8 rounded-3xl p-6 sm:grid-cols-2 sm:p-10">
               {stack.map((s) => {
@@ -398,10 +577,9 @@ function Portfolio() {
 
           {/* ── Contact ───────────────────────────────────────────── */}
           <AnimatedSection id="contact" className="flex flex-col gap-8">
-            <SectionHeader eyebrow="03 · Contact" title="Let's build something." />
+            <SectionHeader eyebrow="05 · Contact" title="Let's build something." />
 
             <div className="relative overflow-hidden rounded-3xl p-7 sm:p-12 iridescent-bg text-[#0a0a0a]">
-              {/* Subtle decorative blob */}
               <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/30 blur-3xl" />
 
               <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#0a0a0a]/55">
@@ -464,7 +642,6 @@ function Portfolio() {
 
 // ─── Building blocks ─────────────────────────────────────────────────────────
 
-/** Section wrapper that fades up on scroll-enter */
 function AnimatedSection({
   id,
   className,
@@ -549,7 +726,7 @@ function ProjectRow({
       )}
 
       <div className="relative flex flex-col gap-5">
-        {/* Top row: number · kind · year · live */}
+        {/* Top row */}
         <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-white/40">
           <span className="text-white/65">{String(index + 1).padStart(2, "0")}</span>
           <span className="text-white/15">/</span>
@@ -572,7 +749,7 @@ function ProjectRow({
           )}
         </div>
 
-        {/* Title row with icon + arrow */}
+        {/* Title row */}
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
             <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-white/10 bg-white/[0.06] text-white transition group-hover:border-white/20 group-hover:bg-white/[0.10]">
@@ -588,9 +765,7 @@ function ProjectRow({
           <ArrowUpRight className="hidden h-5 w-5 shrink-0 text-white/25 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-white sm:block" />
         </div>
 
-        <p className="text-[15px] leading-relaxed text-white/60">
-          {project.desc}
-        </p>
+        <p className="text-[15px] leading-relaxed text-white/60">{project.desc}</p>
 
         <div className="hairline mt-1" />
 
