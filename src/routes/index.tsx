@@ -280,7 +280,7 @@ function Portfolio() {
             </div>
 
             {/* Quick facts */}
-            <div className="glass glass-hover sheen flex flex-col gap-4 rounded-3xl p-6 sm:p-7 animate-fade-up stagger-2">
+            <div className="glass glass-hover flex flex-col gap-4 rounded-3xl p-6 sm:p-7 animate-fade-up stagger-2">
               <div className="flex items-center justify-between gap-4 text-sm">
                 <span className="text-white/45 inline-flex items-center gap-1.5"><Briefcase className="h-3.5 w-3.5" /> Role</span>
                 <span className="text-right font-medium">AI Engineer</span>
@@ -400,7 +400,7 @@ function Portfolio() {
           <AnimatedSection id="contact" className="flex flex-col gap-8">
             <SectionHeader eyebrow="03 · Contact" title="Let's build something." />
 
-            <div className="relative overflow-hidden rounded-3xl p-7 sm:p-12 iridescent-bg text-[#0a0a0a] sheen">
+            <div className="relative overflow-hidden rounded-3xl p-7 sm:p-12 iridescent-bg text-[#0a0a0a]">
               {/* Subtle decorative blob */}
               <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/30 blur-3xl" />
 
@@ -532,7 +532,7 @@ function ProjectRow({
   const Icon = project.icon;
   return (
     <div
-      className={`glass glass-hover sheen group relative overflow-hidden rounded-3xl p-6 sm:p-8 ${
+      className={`glass glass-hover group relative overflow-hidden rounded-3xl p-6 sm:p-8 ${
         project.featured ? "featured-border" : ""
       }`}
     >

@@ -203,10 +203,7 @@
   animation: section-enter 0.72s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-@keyframes shimmer {
-  0%   { transform: translateX(-120%) skewX(-12deg); }
-  100% { transform: translateX(220%) skewX(-12deg); }
-}
+
 
 @keyframes gradient-shift {
   0%, 100% { background-position: 0%   50%; }
@@ -238,28 +235,7 @@
   100% { transform: rotate(360deg); }
 }
 
-/* ─── Glossy sheen sweep ────────────────────────────────────────── */
-@utility sheen {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.20) 50%, transparent 70%);
-    transform: translateX(-120%) skewX(-12deg);
-    opacity: 0;
-    z-index: 1;
-    transition: opacity 0.1s;
-  }
-  &:hover::before {
-    opacity: 1;
-    animation: shimmer 1s ease-out;
-  }
-}
+
 
 /* ─── Float & glow utilities ────────────────────────────────────── */
 @utility animate-float       { animation: float 6s ease-in-out infinite; }
